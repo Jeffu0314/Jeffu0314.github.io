@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a10">
+<title>Jeff Lim — Game Developer</title>
+<meta name="description" content="Jeff Lim’s game development portfolio. Explore Soul of Ash, a cooperative deckbuilder, and experiment with procedural dungeon generation.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="hizuki-moonlit-castle.webp" as="image">
+<link rel="preload" href="cormorant-garamond700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.15c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.3-5.29-5.74 0-1.27.46-2.3 1.2-3.12-.12-.29-.52-1.48.12-3.08 0 0 .98-.32 3.2 1.19a11.08 11.08 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.6.24 2.79.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.17c0 .31.2.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.5v9l7-4.5z"/></symbol>
+<symbol id="rune" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0l2.3 9.6L24 12l-9.7 2.4L12 24l-2.3-9.6L0 12l9.7-2.4z"/></symbol>
+<symbol id="tiles" viewBox="0 0 24 24"><path d="M12 1l4.5 4.5-4.5 4.4-4.5-4.4zM5.5 7.5 10 12l-4.5 4.5L1 12zm13 0L23 12l-4.5 4.5L14 12zM12 14l4.5 4.5L12 23l-4.5-4.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+</svg>
+<header><div class="shell bar">
+<a class="brand" href="#home" aria-label="Jeff Lim home"><img src="mark.svg" alt="JL"></a>
+<nav id="primary" aria-label="Primary"><a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<div class="bar-end"><a class="btn gh" href="Jeff-Lim-Resume.pdf" target="_blank" rel="noopener" aria-label="Open resume PDF"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg><span>Resume</span></a>
+<button class="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="primary"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+</div></header>
+<main>
+<section id="home">
+<div class="art" role="img" aria-label="Hizuki sits on a rocky ledge overlooking a moonlit castle in Soul of Ash."></div><div class="ash" aria-hidden="true"></div>
+<div class="shell intro">
+<div class="eyebrow"><i class="rule"></i>Game Developer</div>
+<h1>Jeff Lim</h1>
+<p>I build turn-based combat systems, procedural worlds, and online co-op games with Unity and C#.</p>
+<div class="actions"><a class="btn solid" href="#projects"><svg><use href="#tiles"/></svg>View projects</a>
+<button class="btn" data-show="showcase"><svg><use href="#play"/></svg>Watch showcase</button></div>
+</div>
+<div class="shell base"><button id="sound" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
+<a href="#projects" class="scroll" aria-label="Scroll to projects"><svg viewBox="0 0 32 44"><path d="M16 0v20m-6 2 6 8 6-8M6 26l10 13 10-13"/><path d="M16 11l3 5-3 5-3-5z" fill="currentColor"/></svg></a>
+<a class="soalogo" href="#soul" aria-label="Explore Soul of Ash"><img src="logo.webp" alt="Soul of Ash"></a></div>
+<audio loop id="ambient" preload="none" src="ambient.mp3"></audio>
+</section>
+<section id="projects" class="shell">
+<h2><i></i>Selected Projects<i></i></h2>
+<article id="soul" class="work">
+<div class="visual">
+<button class="screen" data-show="gallery" aria-label="Enlarge game screenshot"><img id="shot" src="combat.webp" alt="Hizuki targets a wolf with Ash Strike in a moonlit village" loading="lazy"><span class="enlarge"><svg><use href="#full"/></svg></span></button>
+<div class="tabs" aria-label="Game screenshots"></div>
+<p class="caption" aria-live="polite"></p>
+</div>
+<div class="details"><div class="eyebrow">Final year project</div>
+<h3>Soul of Ash</h3>
+<p>A dark fantasy deckbuilder for one or two players. After each boss, take a powerful card and raise Chaos, or purify the soul and upgrade a card you already own.</p>
+<p>I designed the combat and progression systems, built the game in Unity, and tested it on Windows and Android.</p>
+<div class="links"><a class="btn solid" href="https://github.com/Jeffu0314/Soul-of-Ash/releases/latest" target="_blank" rel="noopener"><svg><use href="#git"/></svg>Get the game</a><a class="textlink" href="https://www.youtube.com/watch?v=8HkVcG95HYg" target="_blank" rel="noopener">Gameplay video</a><button class="textlink" data-show="systems">Development notes</button></div>
+</div>
+</article>
+<article id="pcg" class="work">
+<div class="visual">
+<button class="screen forge" data-show="forge" aria-label="Launch Dungeon Forge web demo"><span id="map"></span><span class="enlarge"><svg><use href="#full"/></svg></span></button>
+<p class="caption">Dungeon Forge · AI-assisted web remake of the Unity prototype</p>
+</div>
+<div class="details"><div class="eyebrow">Technical experiment</div>
+<h3>Procedural Dungeons</h3>
+<p>I led a two-person coursework project and wrote the Unity generator. It plans a route to the boss, adds branches based on difficulty, then matches room tiles to the route.</p>
+<p>The generator passed 96 of 100 coursework trials. At higher difficulties I spotted a separate problem. A route to the boss could still have doors opening into empty space.</p>
+<div class="links"><button class="btn" data-show="forge"><svg><use href="#tiles"/></svg>Try web demo</button><button class="textlink" data-show="prototype">Unity clip &amp; notes</button></div>
+</div>
+</article>
+</section>
+<section id="about">
+<div class="shell bio">
+<div><div class="eyebrow"><i class="rule"></i>About me</div>
+<h3>Jeff Lim</h3>
+<p>I’m a Computer Science student based in Malaysia. I build games in Unity and work on the software behind the player’s decisions.</p>
+<p>In <em>Soul of Ash</em>, I wanted both players to pause before taking a powerful card. Each player keeps their own deck, but the Chaos they gain can change the ending for both of them.</p>
+<p>I also worked on <em>VR Alchemist: Master Shop</em>, a team project where players mix potions to fulfil customer orders in virtual reality.</p>
+</div>
+<dl>
+<dt>Game development</dt><dd>Unity 2D and 3D, C#, gameplay programming, game AI, multiplayer networking and UI systems</dd>
+<dt>Software development</dt><dd>Java, C++, C, Python, MySQL, SQL, HTML and CSS</dd>
+<dt>Tools</dt><dd>Git, GitHub, Visual Studio and Figma</dd>
+<dt>Languages</dt><dd>Mandarin, English and Bahasa Malaysia</dd>
+</dl>
+</div>
+</section>
+<section id="education" class="shell training">
+<h2><i></i>Education<i></i></h2>
+<div class="record">
+<div><h3>Tunku Abdul Rahman University of Management and Technology</h3>
+<p>Kuala Lumpur, Malaysia</p></div>
+<div class="degrees">
+<div class="degree"><strong>Bachelor of Computer Science (Honours) in Interactive Software Technology</strong><span>2025 – Present</span></div>
+<div class="degree"><strong>Diploma in Computer Science</strong><span>2021 – 2025</span></div>
+</div>
+</div>
+</section>
+<section id="contact">
+<div class="shell">
+<div class="eyebrow"><i class="rule"></i>Contact</div>
+<h2>Get in touch</h2>
+<p>I’m looking for a game development or software engineering internship<br class="widebreak"> from <strong>4 January to 23 May 2027</strong>.</p>
+<div class="links">
+<a class="btn solid" href="mailto:jjeff1403@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>jjeff1403@gmail.com</a>
+<a class="btn" href="https://github.com/Jeffu0314" target="_blank" rel="noopener"><svg><use href="#git"/></svg>GitHub</a>
+<a href="Jeff-Lim-Resume.pdf" class="textlink" download>Download resume (PDF)</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="shell"><span>© 2026 Jeff Lim</span><a href="#home">Back to top</a></footer>
+<dialog aria-labelledby="modal-title"><div class="modalbar"><h4 id="modal-title"></h4><button id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="inside"></div></dialog>
+<script src="forge/engine.js"></script><script src="forge/paint.js"></script><script src="app.js"></script>
+</body></html>

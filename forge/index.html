@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dungeon Forge · Jeff Lim</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#30313e;--gold:#ffca79;--mut:#aaaaba;--panel:#191921}
+body{margin:0;background:#101016;color:#f7f4ed;font:16px system-ui,sans-serif}
+header,main,footer{max-width:1550px;margin:auto;padding:0 4vw}
+header,nav,.row,button,.logo,footer,summary,.tools,.key,label,.legend,.controls{display:flex;align-items:center;gap:10px}
+header,footer,.row,label{justify-content:space-between}
+header{height:92px}
+.logo{font:bold 27px Georgia;letter-spacing:-.8px;gap:14px}
+.logo canvas{width:42px;height:42px;image-rendering:pixelated}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;font-size:14px;font-weight:550;justify-content:center;background:none;border:1px solid transparent;padding:9px 12px;border-radius:7px}
+button:hover{background:#30313e}button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.outline{border-color:#41414e;background:#20202b}
+nav button:first-child{color:#d1d0db}
+main{display:grid;grid-template-columns:minmax(0,1fr) 324px;gap:20px}
+.panel,dialog{border:1px solid var(--line);background:var(--panel);border-radius:15px;overflow:hidden}
+.map{display:flex;flex-direction:column}
+.top{padding:16px 22px;border-bottom:1px solid var(--line);min-height:68px}
+h1,h2,h3{margin:0;font-size:18px;letter-spacing:-.3px}
+h1,h2{display:flex;align-items:center;gap:10px}
+h2 svg,h1 svg{color:var(--gold)}
+.tools{gap:6px}.tools button,.icon{padding:7px;color:#c8c7d4}
+.tools button[aria-pressed=true]{color:var(--gold);background:#ffca7913}
+#view{position:relative;flex:1;background:#0e0e17;overflow:hidden;min-height:390px}
+#art{width:100%;height:100%;position:absolute;image-rendering:pixelated;cursor:grab;touch-action:none}
+#art:active{cursor:grabbing}
+.controls{position:absolute;right:14px;bottom:14px;gap:1px;border:1px solid #424252;border-radius:8px;background:#171720f5}
+.controls button{padding:8px}
+.controls svg{width:16px;height:16px}
+.legend{border-top:1px solid var(--line);justify-content:center;column-gap:clamp(12px,2.5vw,40px);flex-wrap:wrap;padding:17px 8px}
+.key{gap:7px;font-size:14px;color:#dfdee8}
+.key canvas{width:24px;image-rendering:pixelated}
+aside{padding:20px 22px;display:flex;flex-direction:column;gap:18px}
+aside .row{gap:6px}
+hr{margin:0;border:none;border-top:1px solid var(--line)}
+label,.setting{font-size:14px;font-weight:500}
+#seed{width:100%;background:#101017;border:1px solid #393947;border-radius:7px;padding:10px 12px;font:16px monospace}
+output{color:var(--gold);font:15px monospace}
+input[type=range]{appearance:none;width:100%;height:5px;border-radius:6px;display:block;margin:14px 0 7px;cursor:pointer;background:linear-gradient(to right,var(--gold) var(--pct),#373745 var(--pct))}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--gold);border:2px solid #282329;width:17px;height:17px;border-radius:50%;box-shadow:0 0 0 1px #ffc67966}
+input[type=checkbox]{appearance:none;margin:0;width:37px;border-radius:20px;height:21px;background:#464654;padding:3px;cursor:pointer}
+input[type=checkbox]:checked{background:var(--gold)}
+input[type=checkbox]:before{content:'';display:block;width:15px;height:15px;background:#16151c;border-radius:50%}
+input[type=checkbox]:checked:before{margin-left:auto}
+h3{font-size:15px}
+.step{display:flex;align-items:center;border-radius:7px;border:1px solid #393947;background:#12121a}
+.step button{padding:6px 9px;font-size:16px;line-height:19px;color:#ccc}
+.step output{text-align:center;width:31px;color:white}
+#limits{display:grid;gap:10px}
+#go{background:var(--gold);color:#231a11;font-size:16px;padding:13px;margin-top:auto}
+#go:hover{background:#ffda99}
+footer{color:var(--mut);font-size:13px;padding-top:18px;padding-bottom:20px}
+#stats{display:flex;align-items:center;gap:12px;font:13px monospace;color:#c3c4d6}
+#stats b{color:#7ddbb5;font:500 14px system-ui;display:flex;align-items:center;gap:5px}
+#stats b svg{width:16px}
+dialog{color:inherit;max-width:min(90vw,620px);padding:24px;overflow:auto}
+dialog::backdrop{background:#000a;backdrop-filter:blur(5px)}
+p{line-height:1.55;color:#d3d2de}strong{color:var(--gold)}
+video{width:100%;margin-top:12px}
+#toast{position:absolute;bottom:15px;left:12px;max-width:65%;background:#14141efa;padding:10px;border:1px solid var(--line);font-size:14px;border-radius:8px}
+#toast:empty{display:none}
+.map.big{position:fixed;inset:10px;z-index:3}
+@media(min-width:1050px){main{min-height:clamp(640px,calc(100dvh - 156px),920px)}}
+@media(max-width:1050px){main{grid-template-columns:minmax(0,1fr) 284px;gap:12px}main,header,footer{padding-inline:2vw}aside{padding:16px}.top{padding:12px}.legend{column-gap:10px}}
+@media(max-width:860px){main{grid-template-columns:1fr}#view{min-height:0;height:65vw;flex:auto}.map.big #view{height:auto;flex:1}header{height:73px}.logo{font-size:22px;gap:6px}.logo canvas{width:32px;height:32px}nav{gap:2px}nav button{padding:8px}nav span{display:none}footer{flex-direction:column-reverse}#stats{font-size:12px;gap:8px}.key{font-size:12px;gap:2px}.legend{padding:10px 4px}.key canvas{width:18px}h1{font-size:16px}.top{min-height:54px}.tools button{font-size:12px;padding:5px;gap:4px}.tools{gap:2px}.controls{bottom:5px;right:5px}.controls button{padding:5px}aside{gap:14px}#go{position:sticky;bottom:6px}#toast{font-size:12px;bottom:5px;padding:5px}}
+@media(max-width:410px){h1 svg{display:none}.legend{column-gap:7px}}
+</style>
+<header><div class="logo"><canvas id="brand" width="16" height="16"></canvas>Dungeon Forge</div>
+<nav><button id="help" aria-label="How it works" data-icon="info"><span>How it works</span></button><button class="outline" id="film" data-icon="play">Unity demo</button></nav></header>
+<main>
+<section class="map panel">
+<div class="row top"><h1><i data-icon="map"></i>Dungeon map</h1><div class="tools">
+<button id="path" aria-pressed="true" data-icon="path">Main path</button>
+<button id="save" title="Download map as PNG" aria-label="Download map as PNG" data-icon="save"></button>
+<button id="expand" aria-label="Expand map" title="Expand map" data-icon="expand"></button></div></div>
+<div id="view"><canvas id="art" role="img" aria-label="Generated dungeon"></canvas><div id="toast" role="status"></div>
+<div class="controls"><button data-icon="minus" id="out" aria-label="Zoom out"></button><button id="fit" data-icon="fit" title="Fit map" aria-label="Fit map"></button><button data-icon="plus" id="in" aria-label="Zoom in"></button></div></div>
+<div class="legend"></div>
+</section>
+<aside class="panel">
+<div class="row"><h2><i data-icon="settings"></i>Parameters</h2><button class="icon" data-icon="reset" id="reset" title="Reset defaults" aria-label="Reset defaults"></button></div>
+<div><label for="seed" style="margin-bottom:9px">Map seed</label><div class="row"><input id="seed" inputmode="numeric" maxlength="9" value="200"><button class="outline" id="dice" data-icon="dice" title="Random seed" aria-label="Random seed"></button></div></div>
+<div><label for="size">Grid size<output id="dims"></output></label><input type="range" min="4" max="12" value="7" id="size"></div>
+<div><label for="difficulty">Difficulty<output id="diff"></output></label><input type="range" min="0" max="100" value="48" id="difficulty"></div>
+<label>Enable branches<input type="checkbox" checked id="branch"></label>
+<hr><h3>Room limits</h3><div id="limits"></div>
+<button id="go" data-icon="spark">Generate dungeon</button>
+</aside>
+</main>
+<footer><span>Jeff Lim &nbsp;·&nbsp; PCG coursework &nbsp;·&nbsp; AI-assisted web remake</span><div id="stats" aria-live="polite"></div></footer>
+<dialog><div class="row"><h2 id="title"></h2><button class="icon" data-icon="x" aria-label="Close" id="close"></button></div><div id="copy"></div></dialog>
+<script src="engine.js"></script><script src="paint.js"></script><script src="ui.js"></script></html>
